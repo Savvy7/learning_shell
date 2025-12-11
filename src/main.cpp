@@ -18,8 +18,8 @@ int main() {
     if (command.substr(0, 5) == "echo ") {
       // printf("%s\n", command.substr(5).c_str());
       std::cout << command.substr(5) << std::endl;
-  }
-    
-    std::cout << command << ": command not found" << std::endl;
+    }
+    else
+      std::cout << command << ": command not found" << std::endl;
   }
 }
