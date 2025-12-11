@@ -14,6 +14,11 @@ int main() {
     std::string command;
     if (!std::getline(std::cin, command)) break;
     if (command == "exit") break;
+    // impleming echo command
+    if (command.substr(0, 5) == "echo ") {
+      // printf("%s\n", command.substr(5).c_str());
+      std::cout << command.substr(5) << std::endl;
+  }
     
     std::cout << command << ": command not found" << std::endl;
   }
