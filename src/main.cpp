@@ -2,6 +2,10 @@
 #include <vector>
 #include <string>
 #include <algorithm>
+#include <cstdlib>
+#include <sstream>
+#include <sys/stat.h>
+#include <unistd.h>
 
 int main() {
   // Flush after every std::cout / std:cerr
@@ -38,13 +42,38 @@ int main() {
     }
     else if (command == "type") {
       std::string arg = line.substr(5);
+      // Trim leading spaces from arg
+      arg.erase(0, arg.find_first_not_of(' '));
       bool found = false;
+      // Check built-in commands
       for (const auto& cmd : inbuild_commands) {
         if (cmd == arg) {
           std::cout << arg << " is a shell built-in command" << std::endl;
-          found = true; break;
+          found = true;
+          break;
         }
-        else std::cout << arg << ": command not found" << std::endl;
+      }
+      // If not built-in, search PATH
+      if (!found) {
+        const char* path_env = std::getenv("PATH");
+        if (path_env) {
+          std::stringstream ss(path_env);
+          std::string dir;
+          while (std::getline(ss, dir, ':')) {
+            std::string full_path = dir + "/" + arg;
+            if (access(full_path.c_str(), X_OK) == 0) {
+              struct stat st;
+              if (stat(full_path.c_str(), &st) == 0 && S_ISREG(st.st_mode)) {
+                std::cout << arg << " is " << full_path << std::endl;
+                found = true;
+                break;
+              }
+            }
+          }
+        }
+      }
+      if (!found) {
+        std::cout << arg << ": not found" << std::endl;
       }
     }
     else std::cout << command << ": command not found" << std::endl;
