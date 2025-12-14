@@ -38,15 +38,17 @@ int main() {
     }
     else if (command == "type") {
       std::string arg = line.substr(5);
-
-      if (std::find(inbuild_commands.begin(), inbuild_commands.end(), arg) != inbuild_commands.end()) {
-        std::cout << arg << " is a shell builtin" << std::endl;
-      } else {
-        std::cout << arg << ": not found" << std::endl;
+      bool found = false;
+      for (const auto& cmd : inbuild_commands) {
+        if (cmd == arg) {
+          std::cout << arg << " is a shell built-in command" << std::endl;
+          found = true; break;
+        }
+        else std::cout << arg << ": command not found" << std::endl;
       }
     }
-    else
-      std::cout << command << ": command not found" << std::endl;
+    else std::cout << command << ": command not found" << std::endl;
   }
   return 0;
 }
+
