@@ -48,7 +48,7 @@ int main() {
       // Check built-in commands
       for (const auto& cmd : inbuild_commands) {
         if (cmd == arg) {
-          std::cout << arg << " is a shell built-in command" << std::endl;
+          std::cout << arg << " is a shell built-in" << std::endl;
           found = true;
           break;
         }
